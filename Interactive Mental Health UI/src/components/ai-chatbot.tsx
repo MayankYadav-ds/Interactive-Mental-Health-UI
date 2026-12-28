@@ -5,17 +5,8 @@ import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Badge } from './ui/badge'
 import { Avatar, AvatarFallback } from './ui/avatar'
-import { 
-  Bot, 
-  Send, 
-  Mic, 
-  Heart, 
-  Lightbulb,
-  MessageCircle,
-  User,
-  Volume2,
-  MoreVertical
-} from 'lucide-react'
+import { useReveal } from '@/hooks/use-reveal'
+import { Bot, Send, Mic, Heart, Lightbulb, MessageCircle, User, Volume2, MoreVertical } from 'lucide-react'
 
 interface Message {
   id: string
@@ -38,6 +29,8 @@ export function AIChatbot() {
   const [inputMessage, setInputMessage] = useState('')
   const [isTyping, setIsTyping] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const { visible: reveal } = useReveal()
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -123,18 +116,23 @@ export function AIChatbot() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-cyan-50 to-teal-50 dark:from-blue-950 dark:via-cyan-950/50 dark:to-teal-950/50 bg-pattern-grid gradient-mesh pt-28 pb-8">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-teal-600 dark:from-blue-400 dark:to-teal-400 bg-clip-text text-transparent mb-2">
+          <h1 className="text-3xl font-bold bg-gradient-to-r from-[var(--color-ink)] to-[var(--color-clay)] bg-clip-text text-transparent mb-2">
             AI Mental Health Support
           </h1>
-          <p className="text-muted-foreground">
+          <p className="text-[var(--color-text-muted)]">
             Your compassionate AI companion is here to listen, support, and guide you 24/7.
           </p>
         </motion.div>
@@ -147,18 +145,18 @@ export function AIChatbot() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="bg-white/60 dark:bg-card/60 backdrop-blur-sm border-0 dark:border shadow-lg h-[600px] flex flex-col">
+              <Card className="bg-[var(--color-paper)] border border-[var(--color-border)] dark:border-border">
                 <CardHeader className="flex-shrink-0">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-teal-500 rounded-full flex items-center justify-center">
-                        <Bot className="w-5 h-5 text-white" />
+                      <div className="w-10 h-10 bg-gradient-to-br from-[var(--color-clay)] to-[var(--color-sage)] rounded-full flex items-center justify-center">
+                        <Bot className="w-5 h-5 text-[var(--color-paper)]" />
                       </div>
                       <div>
-                        <CardTitle className="text-lg">AI Companion</CardTitle>
+                        <CardTitle className="text-lg text-[var(--color-ink)]">AI Companion</CardTitle>
                         <div className="flex items-center gap-2">
                           <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                          <span className="text-sm text-muted-foreground">Online</span>
+                          <span className="text-sm text-[var(--color-text-muted)]">Online</span>
                         </div>
                       </div>
                     </div>
@@ -177,25 +175,21 @@ export function AIChatbot() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.1, duration: 0.4 }}
-                        className={`flex gap-3 ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                        className={`flex gap-3 ${message.type === 'user' ? 'justify-end' : 'justify-start'} reveal`}
                       >
                         {message.type === 'bot' && (
-                          <Avatar className="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-500">
+                          <Avatar className="w-8 h-8 bg-gradient-to-br from-[var(--color-clay)] to-[var(--color-sage)]">
                             <AvatarFallback>
-                              <Bot className="w-4 h-4 text-white" />
+                              <Bot className="w-4 h-4 text-[var(--color-paper)]" />
                             </AvatarFallback>
                           </Avatar>
                         )}
                         
                         <div className={`max-w-[70%] ${message.type === 'user' ? 'order-first' : ''}`}>
                           <div
-                            className={`p-3 rounded-2xl ${
-                              message.type === 'user'
-                                ? 'bg-gradient-to-r from-blue-500 to-teal-500 dark:from-blue-600 dark:to-teal-600 text-white ml-auto'
-                                : 'bg-white dark:bg-card shadow-sm border dark:border-border'
-                            }`}
+                            className={`p-3 rounded-2xl ${message.type === 'user' ? 'bg-gradient-to-r from-[var(--color-clay)] to-[var(--color-sage)] dark:from-[var(--color-ink-soft)] dark:to-[var(--color-text-muted)] text-[var(--color-paper)] ml-auto' : 'bg-[var(--color-paper)] dark:bg-[var(--color-card)] shadow-sm border border-[var(--color-border)]'}`}
                           >
-                            <p className="text-sm leading-relaxed">{message.content}</p>
+                            <p className="text-sm leading-relaxed text-[var(--color-text)]">{message.content}</p>
                           </div>
                           
                           {message.suggestions && (
@@ -206,7 +200,7 @@ export function AIChatbot() {
                                   variant="outline"
                                   size="sm"
                                   onClick={() => sendMessage(suggestion)}
-                                  className="text-xs bg-white/80 dark:bg-secondary/60 hover:bg-white dark:hover:bg-secondary"
+                                  className="text-xs bg-[var(--color-paper)] border border-[var(--color-border)] hover:bg-[var(--color-clay)]"
                                 >
                                   {suggestion}
                                 </Button>
@@ -214,15 +208,15 @@ export function AIChatbot() {
                             </div>
                           )}
                           
-                          <p className="text-xs text-muted-foreground mt-1">
+                          <p className="text-xs text-[var(--color-text-muted)] mt-1">
                             {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </p>
                         </div>
 
                         {message.type === 'user' && (
-                          <Avatar className="w-8 h-8 bg-gradient-to-br from-purple-500 to-pink-500">
+                          <Avatar className="w-8 h-8 bg-gradient-to-br from-[var(--color-destructive)] to-[var(--color-destructive-soft)]">
                             <AvatarFallback>
-                              <User className="w-4 h-4 text-white" />
+                              <User className="w-4 h-4 text-[var(--color-paper)]" />
                             </AvatarFallback>
                           </Avatar>
                         )}
@@ -233,18 +227,20 @@ export function AIChatbot() {
                       <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="flex gap-3"
+                        className="flex gap-3 reveal"
                       >
-                        <Avatar className="w-8 h-8 bg-gradient-to-br from-blue-500 to-teal-500">
+                        <Avatar className="w-8 h-8 bg-gradient-to-br from-[var(--color-clay)] to-[var(--color-sage)]">
                           <AvatarFallback>
-                            <Bot className="w-4 h-4 text-white" />
+                            <Bot className="w-4 h-4 text-[var(--color-paper)]" />
                           </AvatarFallback>
                         </Avatar>
-                        <div className="bg-white dark:bg-card shadow-sm border dark:border-border p-3 rounded-2xl">
+                          </Avatar>
+                        </Avatar>
+                        <div className="bg-[var(--color-paper)] dark:bg-[var(--color-card)] shadow-sm border border-[var(--color-border)] p-3 rounded-2xl">
                           <div className="flex space-x-1">
-                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                            <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                            <div className="w-2 h-2 bg-[var(--color-text-muted)] rounded-full animate-bounce"></div>
+                            <div className="w-2 h-2 bg-[var(--color-text-muted)] rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                            <div className="w-2 h-2 bg-[var(--color-text-muted)] rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
                           </div>
                         </div>
                       </motion.div>
@@ -253,19 +249,19 @@ export function AIChatbot() {
                   </div>
 
                   {/* Input */}
-                  <div className="p-4 border-t dark:border-border bg-white/50 dark:bg-card/50">
+                  <div className="p-4 border-t border-[var(--color-border)] bg-[var(--color-paper)] dark:bg-[var(--color-card)]/50">
                     <div className="flex gap-2">
                       <Input
                         placeholder="Type your message..."
                         value={inputMessage}
                         onChange={(e) => setInputMessage(e.target.value)}
                         onKeyPress={(e) => e.key === 'Enter' && sendMessage(inputMessage)}
-                        className="flex-1 bg-white dark:bg-input"
+                        className="flex-1 bg-[var(--color-paper)] dark:bg-[var(--color-input)] border border-[var(--color-border)] rounded-md"
                       />
                       <Button
                         onClick={() => sendMessage(inputMessage)}
                         disabled={!inputMessage.trim() || isTyping}
-                        className="bg-gradient-to-r from-blue-500 to-teal-500 hover:from-blue-600 hover:to-teal-600"
+                        className="bg-gradient-to-r from-[var(--color-clay)] to-[var(--color-sage)] hover:from-[var(--color-ink-soft)] hover:to-[var(--color-text-muted)]"
                       >
                         <Send className="w-4 h-4" />
                       </Button>
@@ -287,27 +283,22 @@ export function AIChatbot() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Card className="bg-white/60 backdrop-blur-sm border-0 shadow-lg">
+              <Card className="bg-[var(--color-paper)] border border-[var(--color-border)] dark:border-border">
                 <CardHeader>
-                  <CardTitle className="text-lg">Quick Support</CardTitle>
+                  <CardTitle className="text-lg text-[var(--color-ink)]">Quick Support</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  {[
-                    { text: "I'm feeling anxious", icon: Heart, color: "from-red-500 to-pink-500" },
-                    { text: "Need motivation", icon: Lightbulb, color: "from-yellow-500 to-orange-500" },
-                    { text: "Help me relax", icon: MessageCircle, color: "from-green-500 to-teal-500" },
-                    { text: "Breathing exercise", icon: Volume2, color: "from-blue-500 to-purple-500" }
-                  ].map((action, index) => (
+                  {[["I'm feeling anxious", Heart, "from-[var(--color-clay)] to-[var(--color-sage)"], ["Need motivation", Lightbulb, "from-[var(--color-clay)] to-[var(--color-sage)"], ["Help me relax", MessageCircle, "from-[var(--color-clay)] to-[var(--color-sage)"], ["Breathing exercise", Volume2, "from-[var(--color-clay)] to-[var(--color-sage)"].map((action, index) => (
                     <Button
                       key={index}
                       variant="outline"
-                      className="w-full justify-start text-left bg-white/80 hover:bg-white"
-                      onClick={() => sendMessage(action.text)}
+                      className="w-full justify-start text-left bg-[var(--color-paper)] border border-[var(--color-border)] hover:bg-[var(--color-clay)]"
+                      onClick={() => sendMessage(action[0])}
                     >
-                      <div className={`w-6 h-6 rounded bg-gradient-to-br ${action.color} flex items-center justify-center mr-3`}>
-                        <action.icon className="w-3 h-3 text-white" />
+                      <div className={`w-6 h-6 rounded bg-gradient-to-br ${action[2]} flex items-center justify-center mr-3`}>
+                        <action[1] className="w-3 h-3 text-[var(--color-paper)]" />
                       </div>
-                      {action.text}
+                      {action[0]}
                     </Button>
                   ))}
                 </CardContent>
@@ -320,20 +311,20 @@ export function AIChatbot() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              <Card className="bg-gradient-to-br from-teal-500 to-blue-600 text-white border-0 shadow-lg">
+              <Card className="bg-gradient-to-br from-[var(--color-clay)] to-[var(--color-sage)] text-[var(--color-ink)] border-0 shadow-lg">
                 <CardContent className="p-6">
                   <div className="text-center space-y-4">
                     <Bot className="w-12 h-12 mx-auto" />
                     <div>
                       <h3 className="font-semibold mb-2">24/7 Support</h3>
-                      <p className="text-sm opacity-90">
+                      <p className="text-sm opacity-90 text-[var(--color-text-muted)]">
                         Your AI companion is always here to listen and provide support whenever you need it.
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2 justify-center">
-                      <Badge variant="secondary" className="bg-white/20 text-white border-0">Private</Badge>
-                      <Badge variant="secondary" className="bg-white/20 text-white border-0">Secure</Badge>
-                      <Badge variant="secondary" className="bg-white/20 text-white border-0">Empathetic</Badge>
+                      <Badge variant="secondary" className="bg-[var(--color-paper)]/20 text-[var(--color-ink)] border-0">Private</Badge>
+                      <Badge variant="secondary" className="bg-[var(--color-paper)]/20 text-[var(--color-ink)] border-0">Secure</Badge>
+                      <Badge variant="secondary" className="bg-[var(--color-paper)]/20 text-[var(--color-ink)] border-0">Empathetic</Badge>
                     </div>
                   </div>
                 </CardContent>
@@ -346,9 +337,9 @@ export function AIChatbot() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
             >
-              <Card className="bg-amber-50 border-amber-200 shadow-lg">
+              <Card className="bg-[var(--color-clay)] border border-[var(--color-border)] shadow-lg">
                 <CardContent className="p-4">
-                  <p className="text-sm text-amber-800">
+                  <p className="text-sm text-[var(--color-text)]">
                     <strong>Note:</strong> This AI companion provides supportive guidance but is not a replacement for professional mental health care. If you're experiencing a crisis, please contact emergency services or a mental health professional.
                   </p>
                 </CardContent>
