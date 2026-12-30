@@ -4,7 +4,6 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 import { Badge } from './ui/badge'
 import { Heart, Shield, GraduationCap, Building2 } from 'lucide-react'
 
@@ -41,7 +40,7 @@ export function Auth({ onLogin }: AuthProps) {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -49,36 +48,33 @@ export function Auth({ onLogin }: AuthProps) {
         className="w-full max-w-md"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Heart className="w-8 h-8 text-white" />
+          <div className="w-16 h-8 rounded bg-[var(--color-clay)] flex items-center justify-center mx-auto mb-4">
+            <Heart className="w-8 h-8 text-[var(--color-ink)]" />
           </div>
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="font-serif font-bold text-2xl text-[var(--color-ink)] mb-2">
             MindSupport
           </h1>
-          <p className="text-muted-foreground mt-2">
+          <p className="text-[var(--color-text-muted)] mb-4">
             Digital Mental Health Support System
           </p>
         </div>
 
-        <Card className="bg-white/80 backdrop-blur-sm border-0 shadow-xl">
+        <Card className="bg-[var(--color-paper)] border border-[var(--color-border)]">
           <CardContent className="p-6">
             <Tabs defaultValue="student" className="space-y-6">
               <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="student" className="flex items-center gap-2">
-                  <GraduationCap className="w-4 h-4" />
-                  Student
+                  <GraduationCap className="w-4 h-4" /> Student
                 </TabsTrigger>
                 <TabsTrigger value="admin" className="flex items-center gap-2">
-                  <Building2 className="w-4 h-4" />
-                  Admin
+                  <Building2 className="w-4 h-4" /> Admin
                 </TabsTrigger>
               </TabsList>
 
               <TabsContent value="student" className="space-y-4">
                 <div className="text-center mb-4">
-                  <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
-                    <GraduationCap className="w-3 h-3 mr-1" />
-                    Student Access
+                  <Badge variant="outline" className="bg-[var(--color-clay)] text-[var(--color-ink)] border border-[var(--color-ink)]">
+                    <GraduationCap className="w-3 h-3 mr-1" /> Student Access
                   </Badge>
                 </div>
                 
@@ -91,6 +87,7 @@ export function Auth({ onLogin }: AuthProps) {
                       placeholder="john.smith@university.edu"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      className="bg-[var(--color-paper)] border border-[var(--color-border)] rounded-md"
                     />
                   </div>
                   
@@ -101,6 +98,7 @@ export function Auth({ onLogin }: AuthProps) {
                       placeholder="STU123456"
                       value={studentId}
                       onChange={(e) => setStudentId(e.target.value)}
+                      className="bg-[var(--color-paper)] border border-[var(--color-border)] rounded-md"
                     />
                   </div>
                   
@@ -112,28 +110,27 @@ export function Auth({ onLogin }: AuthProps) {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      className="bg-[var(--color-paper)] border border-[var(--color-border)] rounded-md"
                     />
                   </div>
                 </div>
 
-                <Button 
+                <Button
                   onClick={handleStudentLogin}
-                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700"
-                  size="lg"
+                  className="w-full bg-[var(--color-ink)] text-[var(--color-paper)] rounded-lg py-3 text-sm font-medium hover:scale-95 transition-transform mt-4"
                 >
                   Sign In as Student
                 </Button>
 
-                <p className="text-xs text-center text-muted-foreground">
-                  Access mood tracking, AI support, resources, and peer community
+                <p className="text-xs text-[var(--color-text-muted)] text-center mt-3">
+                  Access mood tracking, resources, and peer community
                 </p>
               </TabsContent>
 
               <TabsContent value="admin" className="space-y-4">
                 <div className="text-center mb-4">
-                  <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">
-                    <Shield className="w-3 h-3 mr-1" />
-                    Administrative Access
+                  <Badge variant="outline" className="bg-[var(--color-clay)] text-[var(--color-ink)] border border-[var(--color-ink)]">
+                    <Shield className="w-3 h-3 mr-1" /> Administrative Access
                   </Badge>
                 </div>
 
@@ -146,6 +143,7 @@ export function Auth({ onLogin }: AuthProps) {
                       placeholder="sarah.johnson@university.edu"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
+                      className="bg-[var(--color-paper)] border border-[var(--color-border)] rounded-md"
                     />
                   </div>
                   
@@ -157,31 +155,25 @@ export function Auth({ onLogin }: AuthProps) {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
+                      className="bg-[var(--color-paper)] border border-[var(--color-border)] rounded-md"
                     />
                   </div>
                 </div>
 
-                <Button 
+                <Button
                   onClick={handleAdminLogin}
-                  className="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700"
-                  size="lg"
+                  className="w-full bg-[var(--color-ink)] text-[var(--color-paper)] rounded-lg py-3 text-sm font-medium hover:scale-95 transition-transform mt-4"
                 >
                   Sign In as Admin
                 </Button>
 
-                <p className="text-xs text-center text-muted-foreground">
+                <p className="text-xs text-[var(--color-text-muted)] text-center mt-3">
                   Access analytics, student management, and system oversight
                 </p>
               </TabsContent>
             </Tabs>
           </CardContent>
         </Card>
-
-        <div className="text-center mt-6">
-          <p className="text-xs text-muted-foreground">
-            University of Excellence Mental Health Initiative
-          </p>
-        </div>
       </motion.div>
     </div>
   )

@@ -1,3 +1,7 @@
+@import "@fontsource/fraunces";
+@import "@fontsource/source-sans-3";
+@import "./styles/design-tokens.css";
+
 /*! tailwindcss v4.1.3 | MIT License | https://tailwindcss.com */
 @layer properties {
   @supports (((-webkit-hyphens: none)) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color: rgb(from red r g b)))) {
